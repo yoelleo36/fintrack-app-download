@@ -1,0 +1,415 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinTrack для Android — скачать APK</title>
+    <meta
+      name="description"
+      content="Скачать FinTrack для Android: учёт личных финансов и инвестиций в одном лёгком приложении. Работает офлайн, данные хранятся на телефоне."
+    />
+    <meta name="theme-color" content="#F7F8FA" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('fonts/inter-cyrillic.woff2') format('woff2');
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('fonts/inter-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+          U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 600 800;
+        font-display: swap;
+        src: url('fonts/manrope-cyrillic.woff2') format('woff2');
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 600 800;
+        font-display: swap;
+        src: url('fonts/manrope-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+          U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --ink: #0e1b2c;
+        --ink-muted: #5a6b80;
+        --ink-soft: #edf1f6;
+        --accent: #00c48c;
+        --accent-strong: #00a377;
+        --accent-ink: #006b4e;
+        --accent-soft: #ddf7ee;
+        --border: #e4e9f0;
+        --radius: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent-ink);
+      }
+
+      .wrap {
+        width: min(100% - 32px, 760px);
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0 24px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Manrope', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+
+      .logo-mark svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-family: 'Manrope', system-ui, sans-serif;
+        font-size: clamp(28px, 6vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        margin: 18px 0 14px;
+      }
+
+      .lead {
+        color: var(--ink-muted);
+        font-size: clamp(16px, 2.4vw, 18px);
+        margin: 0 0 26px;
+        max-width: 56ch;
+      }
+
+      .download-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 0 26px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 17px;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .btn:hover {
+        background: var(--accent-strong);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid var(--accent-ink);
+        outline-offset: 3px;
+      }
+
+      .btn svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      h2 {
+        font-family: 'Manrope', system-ui, sans-serif;
+        font-size: clamp(20px, 3.4vw, 26px);
+        letter-spacing: -0.02em;
+        margin: 36px 0 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      ol.steps {
+        margin: 0;
+        padding-left: 22px;
+        color: var(--ink-muted);
+      }
+
+      ol.steps li {
+        margin: 8px 0;
+      }
+
+      ol.steps strong {
+        color: var(--ink);
+      }
+
+      ul.features {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      ul.features li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: var(--ink-muted);
+      }
+
+      ul.features b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .features .emoji {
+        font-size: 20px;
+        line-height: 1.4;
+        flex: none;
+      }
+
+      .note {
+        color: var(--ink-muted);
+        font-size: 13px;
+        margin-top: 26px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 44px;
+        padding-top: 18px;
+        color: var(--ink-muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        justify-content: space-between;
+      }
+
+      .qr {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-top: 16px;
+      }
+
+      .qr svg {
+        width: 108px;
+        height: 108px;
+        flex: none;
+        background: #fff;
+      }
+
+      .qr p {
+        margin: 0;
+        color: var(--ink-muted);
+        font-size: 14px;
+      }
+
+      .qr b {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      @media (min-width: 640px) {
+        .wrap {
+          padding: 40px 0 72px;
+        }
+        .download-card {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+        .meta {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 17.5V13" stroke="#0E1B2C" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M9.5 17.5V9.5" stroke="#0E1B2C" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M15 17.5V6" stroke="#0E1B2C" stroke-width="2.4" stroke-linecap="round" />
+              <path
+                d="M4.5 9.5L9.5 6.5L14 8L19.5 3.5"
+                stroke="#0E1B2C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M16 3.5H19.5V7" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          FinTrack
+        </div>
+      </header>
+
+      <span class="badge">Android · APK</span>
+      <h1>Все деньги и инвестиции — в одном лёгком приложении</h1>
+      <p class="lead">
+        Скачайте FinTrack и попробуйте: быстрый ввод трат, бюджеты, аналитика и портфель.
+        Приложение работает офлайн, а данные хранятся на вашем телефоне.
+      </p>
+
+      <div class="download-card">
+        <a class="btn" href="fintrack.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          Скачать APK
+        </a>
+        <div class="meta">
+          <span>Версия 0.1.0</span>
+          <span id="size">9,8 МБ</span>
+          <span>Android 8.0+</span>
+          <span>Бесплатно, без рекламы</span>
+        </div>
+      </div>
+
+      <div class="qr">
+        <svg role="img" aria-label="QR-код на эту страницу" xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M0 0.5h7m3 0h1m1 0h2m2 0h5m2 0h1m2 0h7M0 1.5h1m5 0h1m4 0h5m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h2m4 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m4 0h3m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3M0 8.5h1m1 0h5m3 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h5M0 9.5h1m2 0h1m1 0h1m1 0h2m2 0h2m3 0h1m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1M0 10.5h1m1 0h5m1 0h3m4 0h2m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M1 11.5h1m1 0h2m7 0h1m1 0h1m1 0h1m4 0h1m6 0h3m1 0h1M0 12.5h1m3 0h1m1 0h1m2 0h2m1 0h1m5 0h2m2 0h2m1 0h1m2 0h2M0 13.5h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3m3 0h1m2 0h1m1 0h2m3 0h3M2 14.5h1m1 0h6m1 0h3m5 0h1m2 0h1m2 0h2m2 0h3M1 15.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h5m1 0h3m1 0h2M1 16.5h1m4 0h4m7 0h1m1 0h1m3 0h3m1 0h2m3 0h1M2 17.5h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h4m1 0h2m1 0h3m1 0h4M1 18.5h1m4 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m4 0h2m1 0h2M2 19.5h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h7m4 0h4M0 20.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m5 0h1m1 0h1m2 0h3m1 0h1M0 21.5h2m2 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1M0 22.5h1m5 0h2m2 0h1m1 0h1m1 0h5m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1M0 23.5h1m3 0h1m5 0h1m1 0h2m1 0h1m2 0h5m2 0h1m2 0h3m1 0h1M0 24.5h1m2 0h2m1 0h2m4 0h1m2 0h1m1 0h3m4 0h5M8 25.5h5m1 0h1m1 0h1m1 0h5m1 0h1m3 0h1m1 0h3M0 26.5h7m3 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h6m3 0h3m1 0h1M0 28.5h1m1 0h3m1 0h1m1 0h3m1 0h2m4 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2M0 30.5h1m1 0h3m1 0h1m1 0h1m3 0h2m3 0h1m4 0h2m2 0h2m1 0h1M0 31.5h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1M0 32.5h7m1 0h2m3 0h2m2 0h1m5 0h3m1 0h1m3 0h1"/></svg>
+        <p>
+          <b>Открываете с компьютера?</b>
+          Наведите камеру телефона на QR-код — страница откроется на телефоне, откуда удобно скачать APK.
+        </p>
+      </div>
+
+      <h2>Как установить</h2>
+      <div class="card">
+        <ol class="steps">
+          <li>Нажмите <strong>«Скачать APK»</strong> — файл сохранится в загрузки телефона.</li>
+          <li>Откройте файл. Если Android спросит разрешение, включите <strong>«Разрешить установку из этого источника»</strong>.</li>
+          <li>Нажмите <strong>«Установить»</strong> и откройте FinTrack — демо-данные появятся сразу.</li>
+        </ol>
+      </div>
+
+      <h2>Что внутри</h2>
+      <div class="card">
+        <ul class="features">
+          <li><span class="emoji">⚡</span><span><b>Быстрый ввод.</b> Сумма, категория, сохранить — без лишних экранов.</span></li>
+          <li><span class="emoji">📊</span><span><b>Бюджеты и аналитика.</b> Видно, куда уходят деньги за месяц, по категориям и дням.</span></li>
+          <li><span class="emoji">📈</span><span><b>Портфель.</b> Акции, облигации и фонды, доходность и структура активов.</span></li>
+          <li><span class="emoji">🔌</span><span><b>Офлайн-first.</b> Приложение работает без сети; синхронизация — по кнопке в настройках.</span></li>
+          <li><span class="emoji">🔒</span><span><b>Приватность.</b> Данные хранятся на телефоне, экспорт в JSON — в один тап.</span></li>
+        </ul>
+      </div>
+
+      <p class="note">
+        Это демонстрационная сборка для показа на телефоне. Сервер синхронизации запущен на
+        бесплатном демо-хостинге и может засыпать — приложение продолжит работать локально.
+      </p>
+
+      <footer>
+        <span>© FinTrack, 2026</span>
+        <span>Демо-сборка · не для магазина приложений</span>
+      </footer>
+    </div>
+  </body>
+</html>
