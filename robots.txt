@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yoelleo36.github.io/fintrack-app-download/sitemap-index.xml
